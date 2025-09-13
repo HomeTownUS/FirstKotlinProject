@@ -7,10 +7,10 @@ import kotlinx.coroutines.flow.asStateFlow
 class LoginViewModel: ViewModel(){
     val EMAIL_REGEX = "^[A-Za-z](.*)([@]{1})(.{1,})(\\.)(.{1,})"
     private val _isAuthenticated = MutableStateFlow<Boolean?>(null)
-    private val _uesrEamil = MutableStateFlow("")
+    private val _userEmail = MutableStateFlow("")
 
     val isAuthenticated = _isAuthenticated.asStateFlow()
-    val userEmail = _uesrEamil.asStateFlow()
+    val userEmail = _userEmail.asStateFlow()
 
     fun authenticate(email: String, password: String){
         _isAuthenticated.value = null
@@ -23,6 +23,6 @@ class LoginViewModel: ViewModel(){
 
     fun setUserEmail(e: String){
         _isAuthenticated.value = null
-        _uesrEamil.value = e
+        _userEmail.value = e
     }
 }
